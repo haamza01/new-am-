@@ -103,7 +103,7 @@ ADMIN_PIN_HASH=$2b$12$...
 إعدادات الخدمة المضمّنة:
 
 ```text
-Build: npm ci && npm run build
+Build: npm ci --include=dev && npm run build
 Start: npm start
 Health check: /api/health
 ```
@@ -137,3 +137,16 @@ render.yaml             إعداد النشر
 - لا تضع مفتاح Supabase السري داخل كود الواجهة.
 - غيّر PIN الافتراضي قبل النشر.
 - حد الصور 5 MB، والأنواع المقبولة PNG وJPG وWebP، مع SVG للكاتيجوري فقط.
+
+## Render npm "Exit handler never called" fix
+
+This project pins Node.js 20.19.5 because Vite 8 requires Node.js 20.19+ and some newer Node/npm combinations can fail during dependency installation on CI.
+
+Render settings:
+
+- Build command: `npm install --include=dev --no-audit --no-fund --cache /tmp/npm-cache && npm run build`
+- Start command: `npm start`
+- `NODE_VERSION=20.19.5`
+- `NODE_MODULES_CACHE=false`
+
+After changing these values, use **Clear build cache & deploy**.

@@ -2,11 +2,15 @@ services:
   - type: web
     name: am-gallery-menu
     runtime: node
-    buildCommand: npm ci && npm run build
+    buildCommand: npm install --include=dev --no-audit --no-fund --cache /tmp/npm-cache && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeployTrigger: commit
     envVars:
+      - key: NODE_VERSION
+        value: 20.19.5
+      - key: NODE_MODULES_CACHE
+        value: "false"
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
